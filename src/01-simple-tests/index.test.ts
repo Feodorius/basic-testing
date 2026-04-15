@@ -18,7 +18,9 @@ describe('simpleCalculator tests', () => {
   });
 
   test('should exponentiate two numbers', () => {
-    expect(simpleCalculator({ a: 2, b: 8, action: Action.Exponentiate })).toBe(256);
+    expect(simpleCalculator({ a: 2, b: 8, action: Action.Exponentiate })).toBe(
+      256,
+    );
   });
 
   test('should return null for invalid action', () => {

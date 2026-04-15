@@ -1,4 +1,9 @@
-import { getBankAccount, InsufficientFundsError, SynchronizationFailedError, TransferFailedError } from '.';
+import {
+  getBankAccount,
+  InsufficientFundsError,
+  SynchronizationFailedError,
+  TransferFailedError,
+} from '.';
 import { random } from 'lodash';
 
 jest.mock('lodash', () => ({
@@ -20,7 +25,9 @@ describe('BankAccount', () => {
   test('should throw error when transferring more than balance', () => {
     const fromBankAccount = getBankAccount(50);
     const toBankAccount = getBankAccount(0);
-    expect(() => fromBankAccount.transfer(100, toBankAccount)).toThrow(InsufficientFundsError);
+    expect(() => fromBankAccount.transfer(100, toBankAccount)).toThrow(
+      InsufficientFundsError,
+    );
   });
 
   test('should throw error when transferring to the same account', () => {
@@ -65,6 +72,8 @@ describe('BankAccount', () => {
   test('should throw SynchronizationFailedError if fetchBalance returned null', async () => {
     const account = getBankAccount(0);
     jest.spyOn(account, 'fetchBalance').mockResolvedValue(null);
-    await expect(account.synchronizeBalance()).rejects.toThrow(SynchronizationFailedError);
+    await expect(account.synchronizeBalance()).rejects.toThrow(
+      SynchronizationFailedError,
+    );
   });
 });
